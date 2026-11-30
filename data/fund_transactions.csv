@@ -6,12 +6,12 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2023-11-03,BUY,IE00BJK55C48,HY EU,Fixed Income,43972.0,5.156,EUR,1.0,0.0,,HY EU,ETF
 2023-11-03,BUY,AT0000A2HLC4,"Austria Tf 0,85% Gn2120 Eur",Fixed Income,11300.0,39.8,EUR,1.0,0.0,,Gov. Europa,Bond
 2023-11-03,BUY,IT0005433690,"Btp Tf 0,25% Mz28 Eur",Fixed Income,5200.0,86.14,EUR,1.0,0.0,,Gov. Italia,Bond
+2023-11-03,BUY,DE0001141802,Bobl Tf 0% Ot24 Eur,Fixed Income,4650.0,96.8,EUR,1.0,0.0,,Bobl Tf 0% Ot24 Eur,Bond
 2023-11-03,BUY,NO0010786288,"Norway Tf 1,75% Fb27 Nok",Fixed Income,85000.0,93.67,NOK,11.876485,0.0,,"Norway Tf 1,75% Fb27 Nok",Bond
-2023-11-03,BUY,FR0014007TY9,Oat Tf 0% Fb25 Eur,Fixed Income,4690.0,95.84,EUR,1.0,0.0,,Oat Tf 0% Fb25 Eur,Bond
 2023-11-03,BUY,NO0010732555,"Norway Tf 1,75% Mz25 Nok",Fixed Income,55000.0,97.13,NOK,11.876485,0.0,,"Norway Tf 1,75% Mz25 Nok",Bond
 2023-11-03,BUY,IT0005474330,Btp Tf 0% Dc24 Eur,Fixed Income,4690.0,96.07,EUR,1.0,0.0,,Btp Tf 0% Dc24 Eur,Bond
 2023-11-03,BUY,IT0005419848,"Btp Tf 0,50% Fb26 Eur",Fixed Income,9620.0,93.37,EUR,1.0,0.0,,"Btp Tf 0,50% Fb26 Eur",Bond
-2023-11-03,BUY,DE0001141802,Bobl Tf 0% Ot24 Eur,Fixed Income,4650.0,96.8,EUR,1.0,0.0,,Bobl Tf 0% Ot24 Eur,Bond
+2023-11-03,BUY,FR0014007TY9,Oat Tf 0% Fb25 Eur,Fixed Income,4690.0,95.84,EUR,1.0,0.0,,Oat Tf 0% Fb25 Eur,Bond
 2023-11-09,BUY,IT0004176001,Azioni Prysmian,Equity,6484.0,34.7,EUR,1.0,0.0,,Industrials,Stock
 2023-11-30,BUY,GB00BJYDH287,Bitcoin,Alternative,17999.0,8.334,EUR,1.0,0.0,,Crypto,Crypto
 2023-12-01,BUY,IE00BNGJJT35,S&P Equal Weight,Equity,11122.0,44.955,EUR,1.0,0.0,,US Equity,Stock
@@ -116,9 +116,9 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2025-12-03,BUY,HK0000516697,Biotech Cina,Equity,5100.0,71.37,HKD,9.048,0.0,,China Equity,Stock
 2025-12-05,BUY,IE000M7V94E1,Nucl,Alternative,2400.0,50.74,EUR,1.0,0.0,,Energy,Commodity
 2025-12-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
-2026-01-15,SELL,GB00BM8Q5M07,Jd Sport,Equity,55000.0,0.82,GBP,0.866,0.0,,Jd Sport,Stock
 2026-01-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
 2026-01-15,SELL,NL0015435975,Campari,Equity,9810.0,5.602,EUR,1.0,0.0,Chiusura completa: qta corretta da 9.800 a 9.810 (registro Excel lasciava 10 pezzi orfani ma indica posizione chiusa completamente),Consumer Staples,Stock
+2026-01-15,SELL,GB00BM8Q5M07,Jd Sport,Equity,55000.0,0.82,GBP,0.866,0.0,,Jd Sport,Stock
 2026-01-28,SELL,IE00B579F325,Oro,Alternative,249.0,425.36,EUR,1.0,0.0,,Precious Metals,Commodity
 2026-01-28,SELL,DE000A1E0HS6,Silver,Alternative,193.0,884.86,EUR,1.0,0.0,,Precious Metals,Commodity
 2026-01-28,SELL,IT0004176001,Prysmian,Equity,1200.0,97.16,EUR,1.0,0.0,,Industrials,Stock
@@ -128,11 +128,11 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-02-04,SELL,FR0000121014,LVMH,Equity,40.0,528.9,EUR,1.0,0.0,,Consumer Discretionary,Stock
 2026-02-04,BUY,US91324P1021,UNH,Equity,153.0,278.77,USD,1.1802,0.0,,Healthcare,Stock
 2026-02-04,SELL,IT0003549422,Sanlorenzo,Equity,1581.0,31.65,EUR,1.0,0.0,,Consumer Discretionary,Stock
-2026-02-09,SELL,IE00BFMXXD54,Vanguard S&P500,Equity,950.0,112.53,EUR,1.0,0.0,,US Equity,Stock
-2026-02-09,SELL,IE00B53SZB19,Nasdaq,Equity,130.0,1214.93,EUR,1.0,0.0,,US Equity,Stock
 2026-02-09,BUY,DE000A2QP4D2,Brasile Bond,Fixed Income,2000.0,107.58,USD,1.1865,0.0,,Gov. Internazionali,Bond
+2026-02-09,SELL,IE00BFMXXD54,Vanguard S&P500,Equity,950.0,112.53,EUR,1.0,0.0,,US Equity,Stock
 2026-02-09,BUY,IE00B4KBBD01,Utilities US,Equity,22500.0,9.007,EUR,1.0,0.0,,US Equity,Stock
 2026-02-09,BUY,LU1437017350,EM,Equity,600.0,87.994,EUR,1.0,0.0,,Emerging Markets,Stock
+2026-02-09,SELL,IE00B53SZB19,Nasdaq,Equity,130.0,1214.93,EUR,1.0,0.0,,US Equity,Stock
 2026-02-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
 2026-02-17,SELL,SE0012673267,Evolution AB,Equity,765.0,529.6,SEK,10.65,0.0,,Evolution AB,Stock
 2026-02-17,BUY,US1273871087,Cadence,Equity,350.0,293.49,USD,1.118219,0.0,,Technology,Stock
@@ -142,9 +142,9 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-03-01,SELL,IT0005640666,BOT Mz26,Fixed Income,5491.0,100.0,EUR,1.0,0.0,,Gov. Italia,Bond
 2026-03-03,DIVIDEND,XS2262211076,Cedola annuale Romania Q1,Fixed Income,2114.06,1.0,EUR,1.0,0.0,,Gov. Europa,Bond
 2026-03-03,DIVIDEND,XS2262211076,Cedola annuale Romania,Fixed Income,704.69,1.0,EUR,1.0,0.0,,Gov. Europa,Bond
+2026-03-13,SELL,IT0003856405,Leonardo,Equity,700.0,63.82,EUR,1.0,0.0,,Leonardo,Stock
 2026-03-13,BUY,US67066G1040,Nvidia,Equity,540.0,184.52,USD,1.14774,0.0,,Technology,Stock
 2026-03-13,BUY,US58733R1023,MercadoLibre,Equity,60.0,1663.91,USD,1.14774,0.0,,Technology,Stock
-2026-03-13,SELL,IT0003856405,Leonardo,Equity,700.0,63.82,EUR,1.0,0.0,,Leonardo,Stock
 2026-03-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
 2026-03-19,BUY,IE00B4L60045,iShares Euro Corp Bond 1-5yr UCITS ETF,Fixed Income,2000.0,106.03,EUR,1.0,0.0,,Corporate Bond,ETF
 2026-03-19,BUY,US91282CMN82,US Treasury 4.25% Feb 2028,Fixed Income,3000.0,100.66,USD,1.1485,0.0,,Gov. Internazionali,Bond
@@ -208,4 +208,4 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-11-05,BUY,DE0007030009,Rheinmetall,Equity,50.0,825.9,EUR,1.0,0.0,,Industrials,Stock
 2026-11-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,"Cedola automatica (Iliad holding 5.375% 2030 - rateo mensile 5,375%/12 su 400.000 nominali)",Corporate Bond,Bond
 2026-11-21,DIVIDEND,AU000XCLWAX7,Cedola semestrale Australia,Fixed Income,7089.64,1.0,EUR,1.0,0.0,"Cedola automatica (Australia 2.75% Nov 2029 - 2,75%/2 su 850.000 AUD nominali) - 11,687.50 AUD @ 0.6066",Gov. Internazionali,Bond
-2026-11-30,SELL,IT0005282865,Reply,Equity,700.0,130.6,EUR,1.0,0.0,,Technology,Stock
+2026-11-30,SELL,IT0005282865,Reply,Equity,700.0,130.8,EUR,1.0,0.0,nan,Technology,Stock
