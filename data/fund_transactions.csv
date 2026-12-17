@@ -6,12 +6,12 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2023-11-03,BUY,IE00BJK55C48,HY EU,Fixed Income,43972.0,5.156,EUR,1.0,0.0,,HY EU,ETF
 2023-11-03,BUY,AT0000A2HLC4,"Austria Tf 0,85% Gn2120 Eur",Fixed Income,11300.0,39.8,EUR,1.0,0.0,,Gov. Europa,Bond
 2023-11-03,BUY,IT0005433690,"Btp Tf 0,25% Mz28 Eur",Fixed Income,5200.0,86.14,EUR,1.0,0.0,,Gov. Italia,Bond
+2023-11-03,BUY,NO0010786288,"Norway Tf 1,75% Fb27 Nok",Fixed Income,85000.0,93.67,NOK,11.876485,0.0,,"Norway Tf 1,75% Fb27 Nok",Bond
 2023-11-03,BUY,FR0014007TY9,Oat Tf 0% Fb25 Eur,Fixed Income,4690.0,95.84,EUR,1.0,0.0,,Oat Tf 0% Fb25 Eur,Bond
-2023-11-03,BUY,DE0001141802,Bobl Tf 0% Ot24 Eur,Fixed Income,4650.0,96.8,EUR,1.0,0.0,,Bobl Tf 0% Ot24 Eur,Bond
 2023-11-03,BUY,NO0010732555,"Norway Tf 1,75% Mz25 Nok",Fixed Income,55000.0,97.13,NOK,11.876485,0.0,,"Norway Tf 1,75% Mz25 Nok",Bond
 2023-11-03,BUY,IT0005474330,Btp Tf 0% Dc24 Eur,Fixed Income,4690.0,96.07,EUR,1.0,0.0,,Btp Tf 0% Dc24 Eur,Bond
 2023-11-03,BUY,IT0005419848,"Btp Tf 0,50% Fb26 Eur",Fixed Income,9620.0,93.37,EUR,1.0,0.0,,"Btp Tf 0,50% Fb26 Eur",Bond
-2023-11-03,BUY,NO0010786288,"Norway Tf 1,75% Fb27 Nok",Fixed Income,85000.0,93.67,NOK,11.876485,0.0,,"Norway Tf 1,75% Fb27 Nok",Bond
+2023-11-03,BUY,DE0001141802,Bobl Tf 0% Ot24 Eur,Fixed Income,4650.0,96.8,EUR,1.0,0.0,,Bobl Tf 0% Ot24 Eur,Bond
 2023-11-09,BUY,IT0004176001,Azioni Prysmian,Equity,6484.0,34.7,EUR,1.0,0.0,,Industrials,Stock
 2023-11-30,BUY,GB00BJYDH287,Bitcoin,Alternative,17999.0,8.334,EUR,1.0,0.0,,Crypto,Crypto
 2023-12-01,BUY,IE00BNGJJT35,S&P Equal Weight,Equity,11122.0,44.955,EUR,1.0,0.0,,US Equity,Stock
@@ -23,9 +23,9 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2024-02-01,BUY,LU0489337690,Real Estate EU,Equity,21844.0,22.89,EUR,1.0,0.0,,European Equity,Stock
 2024-02-06,BUY,FR0000121485,Kering,Equity,387.0,387.15,EUR,1.0,0.0,,Kering,Stock
 2024-02-12,BUY,US3364331070,First Solar,Equity,1298.0,154.25,USD,1.08,0.0,,First Solar,Stock
+2024-02-14,BUY,IE00BLNMYC90,S&P500 Equal Weight,Equity,6300.0,79.36,EUR,1.0,0.0,,US Equity,Stock
 2024-02-14,SELL,IT0003007728,Tod's,Equity,3601.0,43.08,EUR,1.0,0.0,,Tod's,Stock
 2024-02-14,BUY,IE00B53SZB19,Nasdaq,Equity,106.0,943.88,EUR,1.0,0.0,,US Equity,Stock
-2024-02-14,BUY,IE00BLNMYC90,S&P500 Equal Weight,Equity,6300.0,79.36,EUR,1.0,0.0,,US Equity,Stock
 2024-02-19,BUY,GB00BLD4ZM24,Ethereum,Alternative,655.0,76.34,EUR,1.0,0.0,,Crypto,Crypto
 2024-02-20,BUY,GB00B082RF11,Rentokil,Equity,30524.0,4.209,GBP,0.8565,0.0,,Business Services,Stock
 2024-02-21,BUY,IE00B53SZB19,Nasdaq,Equity,110.0,919.04,EUR,1.0,0.0,,US Equity,Stock
@@ -105,12 +105,12 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2025-10-20,BUY,IT0003856405,Leonardo,Equity,700.0,50.6,EUR,1.0,0.0,,Leonardo,Stock
 2025-11-06,BUY,XS2943818059,Iliad holding 5.375% 15/04/2030,Fixed Income,4000.0,102.31,EUR,1.0,0.0,,Corporate Bond,Bond
 2025-11-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
+2025-11-17,SELL,IE00BNGJJT35,S&P Equal Weight,Equity,5622.0,54.74,EUR,1.0,0.0,,US Equity,Stock
 2025-11-17,SELL,NL0015435975,Campari,Equity,10211.0,5.654,EUR,1.0,0.0,,Consumer Staples,Stock
 2025-11-17,BUY,IE00BFMXXD54,Vanguard S&P500,Equity,3500.0,111.7,EUR,1.0,0.0,,US Equity,Stock
-2025-11-17,SELL,IE00BNGJJT35,S&P Equal Weight,Equity,5622.0,54.74,EUR,1.0,0.0,,US Equity,Stock
-2025-11-28,SELL,LU0489337690,Real Estate EU,Equity,14344.0,24.1,EUR,1.0,0.0,,European Equity,Stock
 2025-11-28,SELL,IE00BM67HK77,Healthcare,Equity,2133.0,51.24,EUR,1.0,0.0,,Healthcare,Stock
 2025-11-28,BUY,IE00BYXG2H39,Biotech US,Equity,8186.0,7.33,EUR,1.0,0.0,,Healthcare,Stock
+2025-11-28,SELL,LU0489337690,Real Estate EU,Equity,14344.0,24.1,EUR,1.0,0.0,,European Equity,Stock
 2025-12-01,BUY,AU000000EMR4,EMR,Equity,14250.0,5.23,AUD,1.77,0.0,,Materials,Stock
 2025-12-02,DIVIDEND,XS2262211076,Cedola annuale Romania,Fixed Income,6875.0,1.0,EUR,1.0,0.0,,Gov. Europa,Bond
 2025-12-03,BUY,HK0000516697,Biotech Cina,Equity,5100.0,71.37,HKD,9.048,0.0,,China Equity,Stock
@@ -134,9 +134,9 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-02-09,BUY,DE000A2QP4D2,Brasile Bond,Fixed Income,2000.0,107.58,USD,1.1865,0.0,,Gov. Internazionali,Bond
 2026-02-09,BUY,IE00B4KBBD01,Utilities US,Equity,22500.0,9.007,EUR,1.0,0.0,,US Equity,Stock
 2026-02-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
+2026-02-17,SELL,SE0012673267,Evolution AB,Equity,765.0,529.6,SEK,10.65,0.0,,Evolution AB,Stock
 2026-02-17,BUY,US1273871087,Cadence,Equity,350.0,293.49,USD,1.118219,0.0,,Technology,Stock
 2026-02-17,BUY,IE000P16KP52,CyberSecurity,Equity,5750.0,25.69,EUR,1.0,0.0,,Technology,Stock
-2026-02-17,SELL,SE0012673267,Evolution AB,Equity,765.0,529.6,SEK,10.65,0.0,,Evolution AB,Stock
 2026-02-18,BUY,AU000XCLWAX7,"Australia Tf 2,75% Nv29 Aud",Fixed Income,8500.0,94.8,AUD,1.67,0.0,,Gov. Internazionali,Bond
 2026-02-20,BUY,US5949181045,Microsoft,Equity,220.0,398.68,USD,1.17857,0.0,,Technology,Stock
 2026-03-01,SELL,IT0005640666,BOT Mz26,Fixed Income,5491.0,100.0,EUR,1.0,0.0,,Gov. Italia,Bond
@@ -214,7 +214,7 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-12-15,BUY,US67066G1040,Nvidia,Equity,1200.0,115.46,EUR,1.0,0.0,,Technology,Stock
 2026-12-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,"Cedola automatica (Iliad holding 5.375% 2030 - rateo mensile 5,375%/12 su 400.000 nominali)",Corporate Bond,Bond
 2026-12-16,SELL,CA3518581051,Franco-Nevada,Equity,170.0,252.1,USD,0.937,0.0,,Materials,Stock
+2026-12-17,BUY,DE000A1ML7J1,Vonovia SE,Equity,2912.0,17.92,EUR,1.0,0.0,,Real Estate,Stock
 2026-12-17,BUY,FR0000064578,Covivio SA,Equity,1111.0,44.88,EUR,1.0,0.0,,Real Estate,Stock
 2026-12-17,BUY,IT0000072618,Intesa Sanpaolo S.p.A,Equity,18382.0,5.46,EUR,1.0,0.0,,Financial Services,Stock
-2026-12-17,BUY,DE000A1ML7J1,Vonovia SE,Equity,2912.0,17.92,EUR,1.0,0.0,,Real Estate,Stock
-2026-12-17,BUY,VGG794831062,Sealsq Corp,Equity,14000.0,2.81,USD,0.9343000054359436,0.0,,Technology,Stock
+2026-12-17,BUY,VGG794831062,Sealsq Corp,Equity,14000.0,2.81,USD,1.07,0.0,nan,Technology,Stock
