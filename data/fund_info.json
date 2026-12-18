@@ -4,9 +4,9 @@
   "initial_nav": 10000000,
   "currency": "EUR",
   "benchmark": "VNGA50/50",
-  "current_nav": 12846471.1,
-  "performance_since_inception": 0.28464711,
-  "benchmark_performance": 0.300916,
+  "current_nav": 12944227.1,
+  "performance_since_inception": 0.29442271,
+  "benchmark_performance": 0.312215,
   "positions_count": 52,
-  "last_updated": "2026-12-17 19:31:55"
+  "last_updated": "2026-12-18 17:37:09"
 }
