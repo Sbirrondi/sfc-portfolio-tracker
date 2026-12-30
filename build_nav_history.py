@@ -39,7 +39,6 @@ TICKER_CURRENCY = {
     "JD.L": "GBX",
     "EVO.ST": "SEK",
     "RTO1.F": "EUR",
-    "CTEC.AS": "EUR",
 }
 
 

@@ -227,14 +227,14 @@ _TV_US_EXCHANGES = ["NASDAQ", "NYSE", "AMEX", "CBOE"]
 
 # ETF di Borsa Italiana (.MI) che TradingView non espone sotto MIL:: si usa la
 # quotazione Xetra (EUR) equivalente, cosi' la valuta resta coerente. IGV via
-# CBOE (USD); CTEC.AS forzato alla linea Xetra EUR (l'app lo tratta come EUR).
+# CBOE (USD).
 _TV_ALT_SYMBOL = {
     "SPEQ.MI": "XETR:SP2Q", "XDEW.MI": "XETR:XDEW", "VUAA.MI": "XETR:VUAA",
     "SE15.MI": "XETR:EUNT", "AFRN.MI": "XETR:FRNE", "XDER.MI": "XETR:D5BK",
     "XDWH.MI": "XETR:XDWH", "SPY4.MI": "XETR:SPY4", "R2US.MI": "XETR:ZPRR",
     "GDX.MI": "XETR:G2X", "SGLD.MI": "XETR:8PSG", "COPA.MI": "XETR:OD7C",
     "ETHE.MI": "XETR:CETH", "NUCL.MI": "XETR:NUKL", "XAD6.MI": "XETR:XAD6",
-    "XDWS.MI": "XETR:XDWS", "CTEC.AS": "XETR:CBUK", "IGV": "CBOE:IGV",
+    "XDWS.MI": "XETR:XDWS", "IGV": "CBOE:IGV",
 }
 
 

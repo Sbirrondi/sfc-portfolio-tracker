@@ -428,7 +428,6 @@ def update_position_prices(positions: pd.DataFrame, isin_map: dict) -> pd.DataFr
     # throttato sugli IP cloud).
     _TICKER_CURRENCY_OVERRIDE = {
         "RTO1.F": "EUR",   # Frankfurt, già EUR
-        "CTEC.AS": "EUR",  # Euronext Amsterdam, EUR
         "BTEC.L": "USD",   # quotato a Londra ma tratta in USD
         "BTCW.L": "USD",   # WisdomTree Bitcoin, listing londinese in USD
     }
