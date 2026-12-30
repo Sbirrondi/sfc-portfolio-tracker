@@ -161,6 +161,34 @@ def update_transaction(index: int, updates: dict) -> pd.DataFrame:
     return df
 
 
+def register_fx_rate(currency: str, on_date) -> float:
+    """Cambio di mercato nella convenzione del registro: unità di valuta estera per 1 EUR.
+
+    ATTENZIONE: `get_fx_rate`, `_fx_to_eur` e `fx_rate_current` delle posizioni
+    usano l'inverso (EUR per 1 unità estera) e non vanno mai scritti a registro.
+    Restituisce 0.0 se il cambio non è disponibile, mai una parità fittizia.
+    """
+    if currency == "EUR":
+        return 1.0
+    from coupon_manager import _fx_to_eur
+    eur_per_unit = _fx_to_eur(currency, pd.Timestamp(on_date))
+    return round(1.0 / eur_per_unit, 6) if eur_per_unit > 0 else 0.0
+
+
+def fx_rate_problem(currency: str, fx_rate: float, on_date, tolerance: float = 0.03) -> str:
+    """Spiega perché un cambio non è plausibile alla data ("" se va bene o non è verificabile)."""
+    if currency == "EUR":
+        return ""
+    market = register_fx_rate(currency, on_date)
+    if market <= 0 or abs(fx_rate / market - 1) <= tolerance:
+        return ""
+    inverted = fx_rate > 0 and abs(1 / fx_rate / market - 1) <= tolerance
+    return (
+        f"Cambio {fx_rate:.4f} {'rovesciato' if inverted else 'fuori mercato'}: "
+        f"in quella data servivano circa {market:.4f} {currency} per 1 EUR."
+    )
+
+
 def quantity_held_before(transactions: pd.DataFrame, isin: str, on_date) -> float:
     """Quantità in portafoglio alla chiusura del giorno prima di `on_date`.
 

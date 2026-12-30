@@ -181,7 +181,7 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-02-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
 2026-02-17,BUY,IE000P16KP52,CyberSecurity,Equity,5750.0,25.69,EUR,1.0,0.0,,Technology,Stock
 2026-02-17,SELL,SE0012673267,Evolution AB,Equity,765.0,529.6,SEK,10.65,0.0,,Evolution AB,Stock
-2026-02-17,BUY,US1273871087,Cadence,Equity,350.0,293.49,USD,1.118219,0.0,,Technology,Stock
+2026-02-17,BUY,US1273871087,Cadence,Equity,350.0,293.49,USD,1.18219,0.0,Cambio corretto il 30/12/2026: era 1.11822 (cifra digitata in piu'),Technology,Stock
 2026-02-18,BUY,AU000XCLWAX7,"Australia Tf 2,75% Nv29 Aud",Fixed Income,8500.0,94.8,AUD,1.67,0.0,,Gov. Internazionali,Bond
 2026-02-20,BUY,US5949181045,Microsoft,Equity,220.0,398.68,USD,1.17857,0.0,,Technology,Stock
 2026-03-01,SELL,IT0005640666,BOT Mz26,Fixed Income,5491.0,100.0,EUR,1.0,0.0,,Gov. Italia,Bond
@@ -279,10 +279,10 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-12-02,DIVIDEND,XS2262211076,Cedola mensile Romania,Fixed Income,704.69,1.0,EUR,1.0,0.0,"Cedola automatica (Romania 1.375% Dec 2029 - rateo mensile 1,375%/12 su 615.000 nominali)",Gov. Europa,Bond
 2026-12-03,DIVIDEND,CA3518581051,Dividendo Franco-Nevada,Equity,68.98,1.0,EUR,1.0,0.0,Dividendo automatico lordo - 170 x 0.44 USD @ 0.9222,Materials,Stock
 2026-12-07,DIVIDEND,US02079K1079,Dividendo Alphabet Inc,Equity,57.74,1.0,EUR,1.0,0.0,Dividendo automatico lordo - 284 x 0.22 USD @ 0.9241,Technology,Stock
-2026-12-15,SELL,VGG794831062,Sealsq Corp,Equity,29198.0,4.29,USD,0.9303,0.0,,Technology,Stock
+2026-12-15,SELL,VGG794831062,Sealsq Corp,Equity,29198.0,4.29,USD,1.074922,0.0,Cambio corretto il 30/12/2026: era 0.9303 (rovesciato),Technology,Stock
 2026-12-15,BUY,US67066G1040,Nvidia,Equity,1200.0,115.46,EUR,1.0,0.0,,Technology,Stock
 2026-12-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,"Cedola automatica (Iliad holding 5.375% 2030 - rateo mensile 5,375%/12 su 400.000 nominali)",Corporate Bond,Bond
-2026-12-16,SELL,CA3518581051,Franco-Nevada,Equity,170.0,252.1,USD,0.937,0.0,,Materials,Stock
+2026-12-16,SELL,CA3518581051,Franco-Nevada,Equity,170.0,252.1,USD,1.067236,0.0,Cambio corretto il 30/12/2026: era 0.937 (rovesciato),Materials,Stock
 2026-12-17,BUY,IT0000072618,Intesa Sanpaolo S.p.A,Equity,18382.0,5.46,EUR,1.0,0.0,,Financial Services,Stock
 2026-12-17,BUY,DE000A1ML7J1,Vonovia SE,Equity,2912.0,17.77,EUR,1.0,0.0,,Real Estate,Stock
 2026-12-17,BUY,FR0000064578,Covivio SA,Equity,1111.0,44.88,EUR,1.0,0.0,,Real Estate,Stock

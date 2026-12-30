@@ -31,7 +31,7 @@ from fund_manager import (
     enrich_positions, load_cash, save_cash, compute_cash_from_transactions,
     calculate_nav, snapshot_nav, update_fund_info,
     update_position_prices, compute_positions_from_transactions,
-    recalculate_all, get_portfolio_summary,
+    recalculate_all, get_portfolio_summary, register_fx_rate, fx_rate_problem,
 )
 from build_nav_history import fill_missing_nav_days
 from analytics import (
@@ -3312,6 +3312,8 @@ elif page == "🏛️ Analisi Fixed Income":
         currency = row.get("currency", "EUR")
         name = row["name"]
         face_value = 100
+        # Importi in EUR anche per i bond in valuta (fx_rate_current = EUR per unità estera)
+        to_eur = 1.0 if currency == "EUR" else float(row.get("fx_rate_current", 1.0) or 1.0)
 
         # Parse maturity
         mat_date = None
@@ -3328,7 +3330,7 @@ elif page == "🏛️ Analisi Fixed Income":
                 "Nome": name,
                 "ISIN": isin,
                 "Tipo": "SCADENZA",
-                "Importo Stimato €": qty * face_value,
+                "Importo Stimato €": round(qty * face_value * to_eur, 2),
                 "Giorni": (mat_date - today).days,
             })
 
@@ -3390,7 +3392,7 @@ elif page == "🏛️ Analisi Fixed Income":
                         "ISIN": isin,
                         "Tipo": "CEDOLA",
                         "Cedola %": f"{coupon_rate:.3f}",
-                        "Importo Stimato €": round(amount_per_payment, 2),
+                        "Importo Stimato €": round(amount_per_payment * to_eur, 2),
                         "Valuta": currency,
                         "Giorni": (pay_date - today).days,
                         "Registrata": "✅" if already_recorded else "❌",
@@ -3436,10 +3438,6 @@ elif page == "🏛️ Analisi Fixed Income":
                 reg_amount = st.number_input("Importo effettivo (€)", value=float(sel_coupon["Importo Stimato €"]),
                                               step=0.01, key="coupon_reg_amount",
                                               help="Modifica se l'importo netto (dopo ritenute) è diverso da quello lordo stimato")
-            reg_fx = 1.0
-            if sel_coupon.get("Valuta", "EUR") != "EUR":
-                reg_fx = st.number_input("Tasso FX", value=1.0, step=0.001, key="coupon_reg_fx",
-                                          help=f"Cambio {sel_coupon['Valuta']}/EUR al momento dell'incasso")
 
             if st.button("✅ Registra Cedola come DIVIDEND", use_container_width=True, key="btn_register_coupon"):
                 add_transaction(
@@ -3450,8 +3448,8 @@ elif page == "🏛️ Analisi Fixed Income":
                     macro_class="Fixed Income",
                     quantity=reg_amount,
                     price=1.0,
-                    currency=sel_coupon.get("Valuta", "EUR"),
-                    fx_rate=reg_fx,
+                    currency="EUR",  # reg_amount è già in EUR, come tutte le cedole a registro
+                    fx_rate=1.0,
                     fees=0.0,
                     notes=f"Cedola {sel_coupon['Cedola %']}% - auto",
                     sector="",
@@ -4039,16 +4037,6 @@ elif page == "📝 Operazioni & Import":
     with tab_new:
         st.markdown("Registra una nuova operazione del fondo.")
 
-        # Pre-fetch live FX rates for display
-        from data_fetcher import get_fx_rate
-        _fx_cache = {}
-        def _get_live_fx(ccy):
-            if ccy == "EUR":
-                return 1.0
-            if ccy not in _fx_cache:
-                _fx_cache[ccy] = get_fx_rate(ccy, "EUR")
-            return _fx_cache[ccy]
-
         with st.form("new_transaction", clear_on_submit=True):
             c1, c2 = st.columns(2)
             with c1:
@@ -4067,9 +4055,9 @@ elif page == "📝 Operazioni & Import":
                                            help="Per DEPOSIT/WITHDRAWAL: lascia 1.0")
                 tx_currency = st.selectbox("Valuta", ["EUR", "USD", "GBP", "CHF", "JPY", "AUD", "CAD", "NOK", "SEK", "DKK", "HKD", "SGD", "NZD", "BRL", "ZAR", "PLN", "CZK", "TRY"])
                 tx_fx_auto = st.checkbox("Cambio FX automatico", value=True,
-                                          help="Scarica il tasso di cambio corrente da Yahoo Finance")
+                                          help="Usa il cambio di mercato della data dell'operazione (Yahoo Finance)")
                 tx_fx = st.number_input("Cambio FX manuale (override)", min_value=0.0, value=0.0, step=0.001,
-                                         help="Lascia 0 per usare il cambio automatico. Compila solo se vuoi forzare un tasso specifico.")
+                                         help="Unità di valuta estera per 1 EUR (es. 1,07 per il dollaro). Lascia 0 per usare il cambio automatico.")
 
             c3, c4 = st.columns(2)
             with c3:
@@ -4085,19 +4073,20 @@ elif page == "📝 Operazioni & Import":
             submitted = st.form_submit_button("✅ Registra Operazione", use_container_width=True)
 
             if submitted:
+                resolved_fx, fx_problem = 1.0, ""
+                if tx_currency != "EUR":
+                    # Cambio manuale, altrimenti quello di mercato alla data dell'operazione
+                    resolved_fx = tx_fx if tx_fx > 0 else (register_fx_rate(tx_currency, tx_date) if tx_fx_auto else 0.0)
+                    fx_problem = (fx_rate_problem(tx_currency, resolved_fx, tx_date) if resolved_fx > 0
+                                  else f"Manca il cambio: inseriscilo a mano (unità di {tx_currency} per 1 EUR).")
+
                 if tx_type in ["BUY", "SELL"] and (not tx_isin or tx_qty <= 0 or tx_price <= 0):
                     st.error("Per BUY/SELL servono: ISIN, quantità > 0, prezzo > 0")
                 elif tx_type in ["DEPOSIT", "WITHDRAWAL"] and tx_qty <= 0:
                     st.error("Inserisci un importo > 0")
+                elif fx_problem:
+                    st.error(f"Operazione non registrata. {fx_problem}")
                 else:
-                    # Resolve FX rate: manual override > auto-fetch > 1.0
-                    if tx_fx > 0:
-                        resolved_fx = tx_fx
-                    elif tx_fx_auto and tx_currency != "EUR":
-                        resolved_fx = _get_live_fx(tx_currency)
-                    else:
-                        resolved_fx = 1.0
-
                     add_transaction(
                         date_str=str(tx_date),
                         transaction_type=tx_type,
@@ -4148,10 +4137,11 @@ elif page == "📝 Operazioni & Import":
                 if st.button("🔴 Chiudi Posizione", key="close_btn"):
                     if close_isin and close_price > 0:
                         row = positions[positions["isin"] == close_isin].iloc[0]
-                        # Get current FX rate for non-EUR positions
-                        close_fx = float(row.get("fx_rate_current", 1.0) or 1.0)
-                        if row.get("currency", "EUR") == "EUR":
-                            close_fx = 1.0
+                        close_ccy = row.get("currency", "EUR") or "EUR"
+                        close_fx = register_fx_rate(close_ccy, pd.Timestamp.today())
+                        if close_fx <= 0:
+                            # Ripiego sull'ultimo cambio salvato, che è in EUR per unità estera
+                            close_fx = 1.0 / float(row.get("fx_rate_current", 1.0) or 1.0)
                         add_transaction(
                             date_str=str(pd.Timestamp.today().date()),
                             transaction_type="SELL",
@@ -4248,7 +4238,8 @@ elif page == "📝 Operazioni & Import":
                             index=currencies.index(row.get("currency", "EUR")) if row.get("currency", "EUR") in currencies else 0,
                             key=f"edit_currency{k}"
                         )
-                        edit_fx = st.number_input("FX Rate", value=float(row.get("fx_rate", 1.0)), step=0.0001, format="%.4f", key=f"edit_fx{k}")
+                        edit_fx = st.number_input("FX Rate", value=float(row.get("fx_rate", 1.0)), step=0.0001, format="%.6f", key=f"edit_fx{k}",
+                                                  help="Unità di valuta estera per 1 EUR (es. 1,07 per il dollaro)")
                         edit_fees = st.number_input("Commissioni", value=float(row.get("fees", 0.0)), step=0.01, key=f"edit_fees{k}")
                         edit_notes = st.text_input("Note", value=str(row.get("notes", "")), key=f"edit_notes{k}")
 
@@ -4258,7 +4249,10 @@ elif page == "📝 Operazioni & Import":
                     with delete_col:
                         deleted = st.form_submit_button("🗑️ Elimina", use_container_width=True)
 
-                if submitted:
+                fx_problem = submitted and edit_type in ("BUY", "SELL") and fx_rate_problem(edit_currency, edit_fx, edit_date)
+                if fx_problem:
+                    st.error(f"Modifica non salvata. {fx_problem}")
+                elif submitted:
                     updates = {
                         "date": str(edit_date),
                         "transaction_type": edit_type,
