@@ -161,6 +161,49 @@ def update_transaction(index: int, updates: dict) -> pd.DataFrame:
     return df
 
 
+def quantity_held_before(transactions: pd.DataFrame, isin: str, on_date) -> float:
+    """Quantità in portafoglio alla chiusura del giorno prima di `on_date`.
+
+    È la quantità che dà diritto a cedole e dividendi con stacco in `on_date`:
+    chi compra il giorno dello stacco non li riceve, chi vende quel giorno sì.
+    """
+    tx = transactions[transactions["isin"] == isin]
+    tx = tx[pd.to_datetime(tx["date"]) < pd.Timestamp(on_date)].sort_values("date", kind="stable")
+    qty = 0.0
+    for _, row in tx.iterrows():
+        if row["transaction_type"] == "BUY":
+            qty += float(row["quantity"])
+        elif row["transaction_type"] == "SELL":
+            qty = max(0.0, qty - float(row["quantity"]))
+    return qty if qty > 1e-8 else 0.0
+
+
+def book_income(new_rows: list):
+    """Registra cedole/dividendi (righe DIVIDEND in EUR) e allinea lo storico NAV.
+
+    I giorni già salvati nello storico NAV sono stati calcolati senza questi
+    incassi: senza riallinearli, un provento registrato in ritardo comparirebbe
+    come un salto di performance nel giorno della registrazione.
+    """
+    if not new_rows:
+        return
+    tx = pd.concat([load_transactions(), pd.DataFrame(new_rows)], ignore_index=True)
+    tx["date"] = pd.to_datetime(tx["date"]).dt.strftime("%Y-%m-%d")
+    tx = tx.sort_values("date", kind="stable").reset_index(drop=True)
+    save_transactions(tx)
+
+    if not NAV_HISTORY_FILE.exists():
+        return
+    history = pd.read_csv(NAV_HISTORY_FILE)
+    dates = pd.to_datetime(history["date"])
+    history["nav"] = history["nav"].astype("float64")
+    for row in new_rows:
+        history.loc[dates >= pd.Timestamp(row["date"]), "nav"] += float(row["quantity"]) * float(row["price"])
+    history["nav"] = history["nav"].round(2)
+    history.to_csv(NAV_HISTORY_FILE, index=False)
+    _sync_to_github("fund_nav_history.csv", "Update NAV history")
+
+
 # ══════════════════════════════════════════════════════════════════════════════
 # POSITIONS - Calcolate dalle transazioni
 # ══════════════════════════════════════════════════════════════════════════════

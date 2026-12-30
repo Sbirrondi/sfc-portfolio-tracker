@@ -577,7 +577,10 @@ def _estimate_values_on_date(transactions: pd.DataFrame, positions: pd.DataFrame
             ticker_by_isin[isin] = (ticker, fetch_ticker)
             price_tickers.append(fetch_ticker)
 
-    price_data = get_historical_prices(sorted(set(price_tickers)), start=price_start, end=price_end) if price_tickers else {}
+    # Prezzi non rettificati: i dividendi sono già conteggiati come transazioni.
+    price_data = get_historical_prices(
+        sorted(set(price_tickers)), start=price_start, end=price_end, auto_adjust=False,
+    ) if price_tickers else {}
     currencies = set()
     for isin, (ticker, _) in ticker_by_isin.items():
         ccy = TICKER_CURRENCY.get(ticker, state[isin].get("currency", "EUR"))
@@ -673,6 +676,38 @@ def _load_benchmark_underlying_prices(holdings: pd.DataFrame, start_date, end_da
     start = (pd.to_datetime(start_date).normalize() - pd.Timedelta(days=7)).strftime("%Y-%m-%d")
     end = (pd.to_datetime(end_date).normalize() + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
     return get_historical_prices(tickers, start=start, end=end)
+
+
+def _register_due_income():
+    """Registra cedole e dividendi maturati; l'esito viene mostrato dopo il rerun.
+
+    Un errore qui non deve mai bloccare l'aggiornamento prezzi, ma va segnalato:
+    un provento non registrato altrimenti passerebbe inosservato.
+    """
+    booked, problems = [], []
+    try:
+        from coupon_manager import process_due_coupons
+        booked += process_due_coupons()
+    except Exception as e:
+        problems.append(f"cedole ({e})")
+    try:
+        from dividend_manager import process_due_dividends
+        dividends, failed = process_due_dividends()
+        booked += dividends
+        if failed:
+            problems.append("dividendi di " + ", ".join(failed))
+    except Exception as e:
+        problems.append(f"dividendi ({e})")
+    st.session_state["_income_report"] = (booked, problems)
+
+
+def _show_income_report():
+    booked, problems = st.session_state.pop("_income_report", ([], []))
+    if booked:
+        lines = "\n".join(f"- {b['date']} · {b['name']}: {b['amount_eur']:,.2f} €" for b in booked)
+        st.success(f"💶 Registrati {len(booked)} proventi:\n{lines}")
+    if problems:
+        st.warning("Non verificati: " + "; ".join(problems) + ". Si riprova al prossimo aggiornamento.")
 
 
 # ── Load Data ────────────────────────────────────────────────────────────────
@@ -1532,6 +1567,8 @@ if st.session_state.pop("_pending_github_sync", False):
     except Exception:
         pass  # Non-blocking
 
+_show_income_report()
+
 has_data = not positions.empty
 total_value = 0
 total_invested = 0
@@ -1644,16 +1681,9 @@ with st.sidebar:
                 # Pause GitHub sync to avoid triggering redeployments mid-update
                 _fm._sync_paused = True
 
-                # Step 0: registra le cedole obbligazionarie scadute (idempotente)
-                try:
-                    from coupon_manager import process_due_coupons
-                    _cedole = process_due_coupons()
-                    if _cedole:
-                        _status.info("Step 0/4 — Registrate {} cedole: {}".format(
-                            len(_cedole),
-                            ", ".join(f"{c['name']} {c['amount_eur']:,.2f}€ ({c['date']})" for c in _cedole)))
-                except Exception:
-                    pass  # le cedole non devono mai bloccare l'aggiornamento prezzi
+                # Step 0: registra cedole e dividendi maturati (idempotente)
+                _status.info("Step 0/4 — Controllo cedole e dividendi...")
+                _register_due_income()
 
                 # Step 1: Recompute positions from transactions
                 _status.info("Step 1/4 — Ricalcolo posizioni da transazioni...")
@@ -4282,13 +4312,7 @@ elif page == "📝 Operazioni & Import":
 
         if st.button("🔄 Aggiorna Prezzi Live", use_container_width=True):
             with st.spinner("Recuperando prezzi da Yahoo Finance..."):
-                try:
-                    from coupon_manager import process_due_coupons
-                    _cedole = process_due_coupons()
-                    for _c in _cedole:
-                        st.success(f"💶 Cedola registrata: {_c['name']} {_c['amount_eur']:,.2f}€ ({_c['date']})")
-                except Exception:
-                    pass  # le cedole non devono mai bloccare l'aggiornamento prezzi
+                _register_due_income()
                 fresh_positions = compute_positions_from_transactions()
                 if not fresh_positions.empty:
                     # Preserve old prices for unmapped bonds

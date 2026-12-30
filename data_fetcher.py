@@ -127,13 +127,17 @@ def get_historical_prices(
     tickers: list,
     start: str = None,
     end: str = None,
-    period: str = "5y"
+    period: str = "5y",
+    auto_adjust: bool = True,
 ) -> dict:
     """
-    Scarica prezzi storici (Close adjusted) per una lista di ticker.
+    Scarica prezzi storici (Close) per una lista di ticker.
+    auto_adjust=True: rettificati per i dividendi (rendimenti total return).
+    auto_adjust=False: prezzi di mercato, da usare quando i dividendi sono
+    conteggiati a parte (valore delle posizioni, contributi).
     Restituisce: {ticker: pd.Series}
     """
-    cache_key = tuple(sorted(tickers)) + (start, end, period)
+    cache_key = tuple(sorted(tickers)) + (start, end, period, auto_adjust)
     if cache_key in _price_cache:
         return _price_cache[cache_key]
 
@@ -143,12 +147,12 @@ def get_historical_prices(
         if start:
             data = yf.download(
                 tickers, start=start, end=end,
-                auto_adjust=True, progress=False, threads=True
+                auto_adjust=auto_adjust, progress=False, threads=True
             )
         else:
             data = yf.download(
                 tickers, period=period,
-                auto_adjust=True, progress=False, threads=True
+                auto_adjust=auto_adjust, progress=False, threads=True
             )
 
         if data.empty:
@@ -175,9 +179,9 @@ def get_historical_prices(
             try:
                 t = yf.Ticker(ticker)
                 if start:
-                    hist = t.history(start=start, end=end, auto_adjust=True)
+                    hist = t.history(start=start, end=end, auto_adjust=auto_adjust)
                 else:
-                    hist = t.history(period=period, auto_adjust=True)
+                    hist = t.history(period=period, auto_adjust=auto_adjust)
                 if not hist.empty and "Close" in hist.columns:
                     result[ticker] = hist["Close"].dropna()
             except Exception as e:

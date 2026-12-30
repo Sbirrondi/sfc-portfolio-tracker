@@ -6,7 +6,9 @@ transazioni DIVIDEND (importo in EUR, convenzione del registro) la prima
 volta che si aggiornano i prezzi dopo la data di stacco. Il processo è
 idempotente: una cedola già presente a registro per lo stesso ISIN entro
 7 giorni dalla data attesa non viene duplicata, quindi le cedole inserite
-a mano non creano doppioni.
+a mano non creano doppioni. Una cedola viene registrata solo se il bond era in
+portafoglio alla sua data, quindi la configurazione può contenere anche titoli
+già venduti (cedole arretrate).
 
 Per aggiungere un nuovo bond basta una voce in bond_coupons.json:
   frequency "monthly"  -> payment_day (giorno del mese) + amount in EUR/valuta
@@ -108,23 +110,19 @@ def process_due_coupons(today: str = None, recalculate: bool = False) -> list:
     today_ts = pd.Timestamp(today) if today else pd.Timestamp.now().normalize()
 
     tx = fm.load_transactions()
-    positions = fm.load_positions()
-    held = set(positions[positions.get("quantity", 0) > 0]["isin"]) if not positions.empty else set()
 
     booked = []
     new_rows = []
     for entry in config:
         isin = entry["isin"]
-        # Se il bond non è più in portafoglio non registriamo nuove cedole
-        if held and isin not in held:
-            continue
-
         existing = tx[(tx["transaction_type"] == "DIVIDEND") & (tx["isin"] == isin)]
         existing_dates = pd.to_datetime(existing["date"]).tolist() if not existing.empty else []
 
         for due in _due_dates(entry, today_ts):
             if any(abs((due - d).days) <= _DEDUP_DAYS for d in existing_dates):
                 continue  # già registrata (anche manualmente)
+            if fm.quantity_held_before(tx, isin, due) <= 0:
+                continue  # bond non in portafoglio alla data della cedola
 
             currency = entry.get("currency", "EUR")
             amount = float(entry["amount"])
@@ -157,10 +155,7 @@ def process_due_coupons(today: str = None, recalculate: bool = False) -> list:
                            "name": entry["name"], "amount_eur": amount_eur})
 
     if new_rows:
-        tx = pd.concat([tx, pd.DataFrame(new_rows)], ignore_index=True)
-        tx["date"] = pd.to_datetime(tx["date"]).dt.strftime("%Y-%m-%d")
-        tx = tx.sort_values("date", kind="stable").reset_index(drop=True)
-        fm.save_transactions(tx)
+        fm.book_income(new_rows)
         if recalculate:
             fm.recalculate_all()
 

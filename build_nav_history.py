@@ -179,7 +179,9 @@ def download_prices(tickers: list, start_date: str):
     for i in range(0, len(tickers), batch_size):
         batch = tickers[i:i + batch_size]
         try:
-            data = yf.download(batch, start=start_date, end=end_str, auto_adjust=True, progress=True, threads=True)
+            # auto_adjust=False: i dividendi entrano in cassa come transazioni DIVIDEND,
+            # con prezzi rettificati verrebbero contati due volte nel NAV.
+            data = yf.download(batch, start=start_date, end=end_str, auto_adjust=False, progress=True, threads=True)
             close = _extract_close(data, batch)
             if not close.empty:
                 close = close.ffill()

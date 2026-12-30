@@ -1,5 +1,5 @@
 {
-  "_comment": "Cedole registrate automaticamente all'aggiornamento prezzi (vedi coupon_manager.py). amount: per cedola, nella valuta indicata (convertita in EUR al cambio della data di stacco). first_payment: prima cedola da registrare automaticamente (le precedenti sono gia' a registro). Per disabilitare una voce: enabled=false.",
+  "_comment": "Cedole registrate automaticamente all'aggiornamento prezzi (vedi coupon_manager.py). amount: per cedola, lorda, nella valuta indicata (convertita in EUR al cambio della data di stacco). first_payment: prima cedola da registrare automaticamente (le precedenti sono gia' a registro). Una cedola viene registrata solo se il bond era in portafoglio alla sua data. Per disabilitare una voce: enabled=false.",
   "coupons": [
     {
       "isin": "XS2943818059",
@@ -76,6 +76,84 @@
       "currency": "GBP",
       "first_payment": "2026-09-07",
       "last_payment": "2028-03-07",
+      "sector": "Gov. Internazionali",
+      "enabled": true
+    },
+    {
+      "isin": "IT0005433690",
+      "name": "Cedola semestrale BTP Mz28",
+      "description": "BTP 0,25% 15-mar-2028 - 0,25%/2 su 520.000 nominali",
+      "frequency": "semiannual",
+      "payment_dates": ["03-15", "09-15"],
+      "amount": 650.0,
+      "currency": "EUR",
+      "first_payment": "2024-03-15",
+      "last_payment": "2028-03-15",
+      "sector": "Gov. Italia",
+      "enabled": true
+    },
+    {
+      "isin": "IT0005436693",
+      "name": "Cedola semestrale BTP Ag31",
+      "description": "BTP 0,60% 1-ago-2031 - 0,60%/2 su 700.000 nominali",
+      "frequency": "semiannual",
+      "payment_dates": ["02-01", "08-01"],
+      "amount": 2100.0,
+      "currency": "EUR",
+      "first_payment": "2025-08-01",
+      "last_payment": "2031-08-01",
+      "sector": "Gov. Italia",
+      "enabled": true
+    },
+    {
+      "isin": "IT0005419848",
+      "name": "Cedola semestrale BTP Fb26",
+      "description": "BTP 0,50% 1-feb-2026 (scaduto) - 0,50%/2 su 962.000 nominali",
+      "frequency": "semiannual",
+      "payment_dates": ["02-01", "08-01"],
+      "amount": 2405.0,
+      "currency": "EUR",
+      "first_payment": "2024-02-01",
+      "last_payment": "2026-02-01",
+      "sector": "Gov. Italia",
+      "enabled": true
+    },
+    {
+      "isin": "AT0000A2HLC4",
+      "name": "Cedola annuale Austria",
+      "description": "Austria 0,85% 30-giu-2120 (venduto 01/10/2026) - 0,85% su 1.130.000 nominali",
+      "frequency": "annual",
+      "payment_dates": ["06-30"],
+      "amount": 9605.0,
+      "currency": "EUR",
+      "first_payment": "2024-06-30",
+      "last_payment": "2026-06-30",
+      "sector": "Gov. Europa",
+      "enabled": true
+    },
+    {
+      "isin": "NO0010732555",
+      "name": "Cedola annuale Norvegia Mz25",
+      "description": "Norvegia 1,75% 13-mar-2025 (venduto 31/01/2025) - 1,75% su 5.500.000 NOK nominali",
+      "frequency": "annual",
+      "payment_dates": ["03-13"],
+      "amount": 96250.0,
+      "currency": "NOK",
+      "first_payment": "2024-03-13",
+      "last_payment": "2024-03-13",
+      "sector": "Gov. Internazionali",
+      "enabled": true
+    },
+    {
+      "isin": "NO0010786288",
+      "name": "Cedola annuale Norvegia Fb27",
+      "description": "Norvegia 1,75% 17-feb-2027 (venduto 16/09/2025) - 1,75% su 8.500.000 NOK nominali",
+      "frequency": "annual",
+      "payment_dates": ["02-17"],
+      "amount": 148750.0,
+      "currency": "NOK",
+      "first_payment": "2024-02-17",
+      "last_payment": "2025-02-17",
       "sector": "Gov. Internazionali",
       "enabled": true
     }

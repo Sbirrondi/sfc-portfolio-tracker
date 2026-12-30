@@ -1,0 +1,43 @@
+{
+  "_comment": "Eccezioni per i dividendi automatici (vedi dividend_manager.py). tickers: ISIN -> ticker Yahoo da usare SOLO per i dividendi: titoli venduti senza mapping, oppure quotati fuori dalla borsa di origine (li' Yahoo converte tutto lo storico al cambio di oggi). no_dividends: strumenti che non distribuiscono; IE00BFMXXD54 va tenuto qui perche' isin_map usa VUSA.MI, la classe a distribuzione.",
+  "tickers": {
+    "US67066G1040": "NVDA",
+    "GB00B082RF11": "RTO.L",
+    "IE00B1TXK627": "DH2O.L",
+    "FR0000121485": "KER.PA",
+    "NL0000687663": "AER",
+    "IT0003856405": "LDO.MI",
+    "US3364331070": "FSLR",
+    "PA1436583006": "CCL",
+    "US8716071076": "SNPS",
+    "IT0005438046": "IOT.MI"
+  },
+  "no_dividends": {
+    "IE00BNGJJT35": "ETF ad accumulazione",
+    "IE00BLNMYC90": "ETF ad accumulazione",
+    "IE00BFMXXD54": "ETF ad accumulazione (VUAA)",
+    "IE00B53SZB19": "ETF ad accumulazione",
+    "IE00B4KBBD01": "ETF ad accumulazione",
+    "LU1681041114": "ETF ad accumulazione",
+    "LU0489337690": "ETF ad accumulazione",
+    "IE00BM67HK77": "ETF ad accumulazione",
+    "IE00BM67HN09": "ETF ad accumulazione",
+    "IE00BYXG2H39": "ETF ad accumulazione",
+    "IE00B4YBJ215": "ETF ad accumulazione",
+    "IE00BJ38QD84": "ETF ad accumulazione",
+    "IE000NFR7C63": "ETF ad accumulazione",
+    "LU0908500753": "ETF ad accumulazione",
+    "IE00BQQP9F84": "ETF ad accumulazione",
+    "LU1437017350": "ETF ad accumulazione",
+    "IE000P16KP52": "ETF ad accumulazione",
+    "IE000M7V94E1": "ETF ad accumulazione",
+    "LU1900066207": "ETF ad accumulazione",
+    "IE00BJK55C48": "ETF ad accumulazione",
+    "GB00BJYDH287": "ETP cripto",
+    "GB00BLD4ZM24": "ETP cripto",
+    "IE00B579F325": "ETC oro",
+    "GB00B15KXQ89": "ETC rame",
+    "DE000A1E0HS6": "ETC argento",
+    "US9123184098": "Fondo futures gas"
+  }
+}
