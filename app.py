@@ -13,6 +13,7 @@ from pathlib import Path
 import json
 import io
 import base64
+import html
 from streamlit_lightweight_charts import renderLightweightCharts
 
 from benchmark_lookthrough import (
@@ -48,6 +49,7 @@ from performance_contribution import (
     period_bounds,
     summarize_contributions,
 )
+from top_trades import top_trades
 from xray_utils import add_xray_sector, build_country_exposure, build_exposure_table
 
 DATA_DIR = Path(__file__).parent / "data"
@@ -109,6 +111,29 @@ st.markdown("""
     .fund-banner img { width: 52px; height: 52px; border-radius: 50%; background: white; padding: 3px; }
     .fund-banner h1 { margin:0; font-size:1.3rem; font-weight:700; letter-spacing:-0.5px; color:#e2e8f0; }
     .fund-banner p { margin:0.1rem 0 0; color:#64748b; font-size:0.75rem; letter-spacing:0.3px; }
+
+    /* ── Top Trade Banner ── */
+    .trades-banner {
+        background: linear-gradient(135deg, #0a0a14 0%, #12122a 50%, #0f1a2e 100%);
+        border: 1px solid rgba(99,102,241,0.18); border-radius: 12px;
+        padding: 0.9rem 1.2rem 0.7rem; margin-bottom: 0.8rem;
+    }
+    .trades-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:0.1rem 0.7rem; margin-bottom:0.6rem; }
+    .trades-title { font-size:1rem; font-weight:700; color:#e2e8f0; }
+    .trades-note { font-size:0.72rem; color:#94a3b8; }
+    .trades-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:0.8rem 2rem; }
+    .trades-label { font-size:0.78rem; font-weight:600; color:#94a3b8; padding-bottom:0.3rem; border-bottom:1px solid rgba(99,102,241,0.18); }
+    .trades-row {
+        display:grid; grid-template-columns:1.1rem minmax(0,1fr) auto 4.2rem; column-gap:0.6rem;
+        align-items:baseline; padding:0.38rem 0; border-bottom:1px solid rgba(99,102,241,0.07);
+        font-variant-numeric:tabular-nums;
+    }
+    .trades-row:last-child { border-bottom:none; }
+    .trades-rank { font-size:0.78rem; color:#94a3b8; }
+    .trades-name { font-size:0.85rem; font-weight:600; color:#e2e8f0; line-height:1.3; }
+    .trades-when { font-size:0.7rem; font-weight:400; color:#94a3b8; }
+    .trades-gain { font-size:0.92rem; font-weight:700; color:#22c55e; text-align:right; }
+    .trades-pct { font-size:0.78rem; color:#cbd5e1; text-align:right; }
 
     /* ── KPI Cards ── */
     .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.7rem; margin-bottom:0.8rem; }
@@ -471,6 +496,37 @@ def highlight_card_html(label, value, sub, accent="#6366f1"):
     return (f'<div class="hl-card" style="border-left-color:{accent};">'
             f'<div class="hl-lab">{label}</div><div class="hl-val">{value}</div>'
             f'<div class="hl-sub">{sub}</div></div>')
+
+
+def top_trades_banner_html(closed, still_open, isin_map):
+    """Banner con i migliori trade del fondo: chiusi a sinistra, aperti a destra."""
+    months = ["gen", "feb", "mar", "apr", "mag", "giu", "lug", "ago", "set", "ott", "nov", "dic"]
+
+    def month(day):
+        return f"{months[day.month - 1]} {day.year}"
+
+    def when(trade):
+        if not trade["open"]:
+            start, end = month(trade["start"]), month(trade["end"])
+            return start if start == end else f"{start} → {end}"
+        ticker = str(isin_map.get(trade["isin"]) or "").split(".")[0]
+        return (f"{html.escape(ticker)} · " if ticker else "") + f"dal {month(trade['start'])}"
+
+    def column(label, trades):
+        rows = "".join(
+            f'<div class="trades-row"><span class="trades-rank">{rank}</span>'
+            f'<div class="trades-name">{html.escape(str(t["name"]))}<div class="trades-when">{when(t)}</div></div>'
+            f'<span class="trades-gain">+{fmt_eur_short(t["result"])}</span>'
+            f'<span class="trades-pct">{fmt_pct(t["result_pct"], 1)}</span></div>'
+            for rank, (_, t) in enumerate(trades.iterrows(), 1)
+        ) or '<div class="trades-row"><span></span><span class="trades-when">Nessun trade in guadagno</span></div>'
+        return f'<div><div class="trades-label">{label}</div>{rows}</div>'
+
+    return ('<div class="trades-banner"><div class="trades-head">'
+            '<span class="trades-title">Top 5 trade del fondo</span>'
+            '<span class="trades-note">Per guadagno in euro, con dividendi e cedole</span></div>'
+            '<div class="trades-cols">' + column("Chiusi", closed)
+            + column("Aperti, vendite parziali incluse", still_open) + '</div></div>')
 
 
 def render_cards(html_list, grid="rkc-grid"):
@@ -1854,6 +1910,9 @@ if page == "🏠 Dashboard":
             <div class="kpi-delta">{cash_pct:.1%} del NAV &middot; {len(positions)} posizioni attive</div>
         </div>
     </div>""", unsafe_allow_html=True)
+
+    # ── Top 5 trade, chiusi e aperti ──────────────────────────────────
+    st.markdown(top_trades_banner_html(*top_trades(transactions, positions), isin_map), unsafe_allow_html=True)
 
     # ── Punti di forza (highlight strip) ──────────────────────────────────
     _pv = positions.copy()
