@@ -1,5 +1,5 @@
 {
-  "_comment": "Eccezioni per i dividendi automatici (vedi dividend_manager.py). tickers: ISIN -> ticker Yahoo da usare SOLO per i dividendi: titoli venduti senza mapping, oppure quotati fuori dalla borsa di origine (li' Yahoo converte tutto lo storico al cambio di oggi). no_dividends: strumenti che non distribuiscono; IE00BFMXXD54 va tenuto qui perche' isin_map usa VUSA.MI, la classe a distribuzione.",
+  "_comment": "Eccezioni per i dividendi automatici (vedi dividend_manager.py). tickers: ISIN -> ticker Yahoo da usare SOLO per i dividendi: titoli venduti senza mapping, oppure quotati fuori dalla borsa di origine (li' Yahoo converte tutto lo storico al cambio di oggi). no_dividends: strumenti che non distribuiscono.",
   "tickers": {
     "US67066G1040": "NVDA",
     "GB00B082RF11": "RTO.L",

@@ -229,7 +229,7 @@ _TV_US_EXCHANGES = ["NASDAQ", "NYSE", "AMEX", "CBOE"]
 # quotazione Xetra (EUR) equivalente, cosi' la valuta resta coerente. IGV via
 # CBOE (USD); CTEC.AS forzato alla linea Xetra EUR (l'app lo tratta come EUR).
 _TV_ALT_SYMBOL = {
-    "SPEQ.MI": "XETR:SP2Q", "XDEW.MI": "XETR:XDEW", "VUSA.MI": "XETR:VUAA",
+    "SPEQ.MI": "XETR:SP2Q", "XDEW.MI": "XETR:XDEW", "VUAA.MI": "XETR:VUAA",
     "SE15.MI": "XETR:EUNT", "AFRN.MI": "XETR:FRNE", "XDER.MI": "XETR:D5BK",
     "XDWH.MI": "XETR:XDWH", "SPY4.MI": "XETR:SPY4", "R2US.MI": "XETR:ZPRR",
     "GDX.MI": "XETR:G2X", "SGLD.MI": "XETR:8PSG", "COPA.MI": "XETR:OD7C",
