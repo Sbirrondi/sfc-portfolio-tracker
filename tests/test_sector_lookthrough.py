@@ -10,6 +10,14 @@ class SectorLookthroughTests(unittest.TestCase):
         for name, profile in sl.SECTOR_PROFILES.items():
             self.assertAlmostEqual(sum(profile.values()), 100.0, places=4, msg=name)
 
+    def test_spy4_uses_the_mid_cap_profile(self):
+        positions = pd.DataFrame([{"isin": "IE00B4YBJ215", "name": "SPDR S&P 400 US Mid Cap", "macro_class": "Equity",
+                                   "sector": "US Mid Cap", "current_value": 100.0}])
+        breakdown = sl.fund_sector_breakdown(positions, 100.0)
+        self.assertEqual(breakdown.idxmax(), "Industrials")
+        self.assertAlmostEqual(breakdown["Industrials"], 25.0, places=4)
+        self.assertAlmostEqual(breakdown["Technology"], 13.0, places=4)
+
     def test_fund_breakdown_buckets_non_equity_and_sums_100(self):
         positions = pd.DataFrame([
             # single stock -> real GICS sector

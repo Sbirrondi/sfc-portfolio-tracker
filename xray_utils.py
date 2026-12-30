@@ -45,9 +45,11 @@ BROAD_EQUITY_LABELS = {
     "europa",
     "european equity",
     "large cap usa",
+    "mid cap usa",
     "small cap usa",
     "us equity",
     "us large cap",
+    "us mid cap",
     "us small cap",
 }
 

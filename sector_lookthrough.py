@@ -61,6 +61,11 @@ _RAW_PROFILES: dict[str, dict[str, float]] = {
         "Consumer Staples": 6, "Health Care": 6, "Industrials": 5, "Utilities": 1,
         "Materials": 1, "Financials": 1, "Energy": 0.5, "Real Estate": 0.5,
     },
+    "US_MIDCAP": {  # S&P MidCap 400 (iShares IJH, Dec 2026)
+        "Industrials": 25, "Financials": 15, "Technology": 13, "Health Care": 11,
+        "Consumer Discretionary": 10, "Real Estate": 7.5, "Materials": 6, "Energy": 5,
+        "Consumer Staples": 3.5, "Utilities": 3, "Communication Services": 1,
+    },
     "US_SMALLCAP": {  # Russell 2000
         "Industrials": 19, "Financials": 16, "Health Care": 16, "Technology": 13,
         "Consumer Discretionary": 11, "Real Estate": 6, "Energy": 5, "Materials": 5,
@@ -121,7 +126,7 @@ FUND_ETF_ARCHETYPE: dict[str, str] = {
     "IE00BLNMYC90": "US_EQUALWEIGHT",          # SP Equal Weight
     "IE00B53SZB19": "NASDAQ100",               # Nasdaq
     "IE00BFMXXD54": "US_BROAD",                # Vanguard S&P500
-    "IE00B4YBJ215": "US_BROAD",                # SPY4 (S&P500)
+    "IE00B4YBJ215": "US_MIDCAP",               # SPY4 (S&P MidCap 400)
     "IE00BJ38QD84": "US_SMALLCAP",             # Russell 2000
     "IE00B4KBBD01": "SECTOR:Utilities",        # Utilities US
     "LU0489337690": "SECTOR:Real Estate",      # Real Estate EU

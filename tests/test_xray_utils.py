@@ -23,6 +23,12 @@ class XRaySectorTests(unittest.TestCase):
 
         self.assertEqual(result.loc[0, "xray_sector"], "Equity - Indici multi-settore")
 
+    def test_mid_cap_etf_is_a_multisector_index(self):
+        positions = pd.DataFrame([{"isin": "IE00B4YBJ215", "name": "SPDR S&P 400 US Mid Cap", "macro_class": "Equity",
+                                   "sector": "US Mid Cap", "industry": "Mid Cap USA", "asset_type": "ETF",
+                                   "current_value": 100.0}])
+        self.assertEqual(add_xray_sector(positions).loc[0, "xray_sector"], "Equity - Indici multi-settore")
+
     def test_normalizes_equity_stock_sector_names(self):
         positions = pd.DataFrame([
             {

@@ -83,8 +83,8 @@
   },
   "IE00B4YBJ215": {
     "name": "SPDR S&P 400 US Mid Cap",
-    "sector": "US Large Cap",
-    "industry": "Large Cap USA",
+    "sector": "US Mid Cap",
+    "industry": "Mid Cap USA",
     "country": "United States",
     "asset_type": "ETF",
     "macro_class": "Equity",
