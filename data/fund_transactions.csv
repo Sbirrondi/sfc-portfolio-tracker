@@ -181,7 +181,7 @@ date,transaction_type,isin,name,macro_class,quantity,price,currency,fx_rate,fees
 2026-02-15,DIVIDEND,XS2943818059,Cedola mensile ILIAD,Fixed Income,1791.67,1.0,EUR,1.0,0.0,,Corporate Bond,Bond
 2026-02-17,BUY,IE000P16KP52,CyberSecurity,Equity,5750.0,25.69,EUR,1.0,0.0,,Technology,Stock
 2026-02-17,SELL,SE0012673267,Evolution AB,Equity,765.0,529.6,SEK,10.65,0.0,,Evolution AB,Stock
-2026-02-17,BUY,US1273871087,Cadence,Equity,350.0,293.49,USD,1.18219,0.0,Cambio corretto il 30/12/2026: era 1.11822 (cifra digitata in piu'),Technology,Stock
+2026-02-17,BUY,US1273871087,Cadence,Equity,350.0,293.49,USD,1.18219,0.0,Cambio corretto il 30/12/2026: era 1.118219 (cifra digitata in piu'),Technology,Stock
 2026-02-18,BUY,AU000XCLWAX7,"Australia Tf 2,75% Nv29 Aud",Fixed Income,8500.0,94.8,AUD,1.67,0.0,,Gov. Internazionali,Bond
 2026-02-20,BUY,US5949181045,Microsoft,Equity,220.0,398.68,USD,1.17857,0.0,,Technology,Stock
 2026-03-01,SELL,IT0005640666,BOT Mz26,Fixed Income,5491.0,100.0,EUR,1.0,0.0,,Gov. Italia,Bond
