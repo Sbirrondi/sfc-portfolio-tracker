@@ -18,6 +18,21 @@ class SectorLookthroughTests(unittest.TestCase):
         self.assertAlmostEqual(breakdown["Industrials"], 25.0, places=4)
         self.assertAlmostEqual(breakdown["Technology"], 13.0, places=4)
 
+    def test_yahoo_sector_names_and_sector_etfs_use_standard_sectors(self):
+        rows = [("S1", "Consumer Cyclical", "Consumer Discretionary"), ("S2", "Financial Services", "Financials"),
+                ("S3", "Consumer Defensive", "Consumer Staples"), ("S4", "Basic Materials", "Materials"),
+                ("IE00BQQP9F84", "Gold Miners", "Materials")]
+        for isin, sector, expected in rows:
+            positions = pd.DataFrame([{"isin": isin, "macro_class": "Equity", "sector": sector, "current_value": 100.0}])
+            self.assertEqual(sl.fund_sector_breakdown(positions, 100.0).to_dict(), {expected: 100.0}, msg=sector)
+
+    def test_brazil_etf_without_sector_uses_its_index_profile(self):
+        positions = pd.DataFrame([{"isin": "LU1900066207", "macro_class": "Equity", "sector": float("nan"),
+                                   "current_value": 100.0}])
+        breakdown = sl.fund_sector_breakdown(positions, 100.0)
+        self.assertEqual(breakdown.idxmax(), "Financials")
+        self.assertTrue(set(breakdown.index) <= set(sl.SECTOR_ORDER))
+
     def test_fund_breakdown_buckets_non_equity_and_sums_100(self):
         positions = pd.DataFrame([
             # single stock -> real GICS sector

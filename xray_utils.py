@@ -54,10 +54,13 @@ BROAD_EQUITY_LABELS = {
 }
 
 EQUITY_SECTOR_NORMALIZATION = {
+    "basic materials": "Materials",
     "business services": "Industrials",
     "consumer cyclical": "Consumer Discretionary",
+    "consumer defensive": "Consumer Staples",
     "consumer discretionary": "Consumer Discretionary",
     "consumer staples": "Consumer Staples",
+    "financial services": "Financials",
     "financials": "Financials",
     "gold miners": "Materials / Gold Miners",
     "healthcare": "Healthcare",

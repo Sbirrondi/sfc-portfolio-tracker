@@ -170,7 +170,7 @@
   },
   "FR0000121014": {
     "name": "LVMH",
-    "sector": "Consumer Cyclical",
+    "sector": "Consumer Discretionary",
     "industry": "Lusso",
     "country": "France",
     "asset_type": "Stock",
@@ -186,7 +186,7 @@
   },
   "IT0004965148": {
     "name": "Moncler",
-    "sector": "Consumer Cyclical",
+    "sector": "Consumer Discretionary",
     "industry": "Lusso",
     "country": "Italy",
     "asset_type": "Stock",
@@ -431,8 +431,8 @@
   },
   "US58733R1023": {
     "name": "MercadoLibre",
-    "sector": "Consumer Cyclical",
-    "industry": "Emergenti",
+    "sector": "Consumer Discretionary",
+    "industry": "E-commerce",
     "country": "Argentina",
     "asset_type": "Stock",
     "macro_class": "Equity"
@@ -542,5 +542,13 @@
     "country": "Germania",
     "asset_type": "Stock",
     "macro_class": "Equity"
+  },
+  "IT0000072618": {
+    "sector": "Financials",
+    "industry": "Banche"
+  },
+  "LU1900066207": {
+    "sector": "Emerging Markets",
+    "industry": "Emergenti"
   }
 }

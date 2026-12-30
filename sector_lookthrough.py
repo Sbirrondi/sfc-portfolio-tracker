@@ -96,6 +96,11 @@ _RAW_PROFILES: dict[str, dict[str, float]] = {
         "Real Estate": 8, "Consumer Discretionary": 7, "Energy": 6, "Communication Services": 5,
         "Health Care": 3, "Consumer Staples": 2, "Utilities": 2,
     },
+    "BRAZIL": {  # MSCI Brazil (iShares EWZ, Dec 2026, cash excluded)
+        "Financials": 37.5, "Energy": 16.5, "Utilities": 13, "Materials": 12, "Industrials": 10,
+        "Consumer Staples": 4.5, "Consumer Discretionary": 2.5, "Communication Services": 2.5,
+        "Health Care": 1.5,
+    },
     "CHINA_TECH": {  # MSCI China tech tilt
         "Technology": 30, "Communication Services": 30, "Consumer Discretionary": 28,
         "Financials": 5, "Industrials": 4, "Health Care": 3,
@@ -137,6 +142,8 @@ FUND_ETF_ARCHETYPE: dict[str, str] = {
     "IE00BYXG2H39": "SECTOR:Health Care",      # Biotech US
     "IE00BM67HN09": "SECTOR:Consumer Staples", # Consumer Staples
     "LU1437017350": "EM",                      # Emerging Markets
+    "LU1900066207": "BRAZIL",                  # MSCI Brazil
+    "IE00BQQP9F84": "SECTOR:Materials",        # Gold Miners
     "US4642875151": "SECTOR:Technology",       # IGV (software)
     "HK0000516697": "SECTOR:Health Care",      # Biotech Cina
 }
@@ -147,10 +154,13 @@ _STOCK_SECTOR_MAP = {
     "technology": "Technology",
     "financials": "Financials",
     "financial": "Financials",
+    "financial services": "Financials",
     "healthcare": "Health Care",
     "health care": "Health Care",
     "consumer discretionary": "Consumer Discretionary",
+    "consumer cyclical": "Consumer Discretionary",
     "consumer staples": "Consumer Staples",
+    "consumer defensive": "Consumer Staples",
     "industrials": "Industrials",
     "business services": "Industrials",
     "communication services": "Communication Services",
@@ -158,6 +168,7 @@ _STOCK_SECTOR_MAP = {
     "energy": "Energy",
     "utilities": "Utilities",
     "materials": "Materials",
+    "basic materials": "Materials",
     "real estate": "Real Estate",
 }
 

@@ -46,6 +46,11 @@ class XRaySectorTests(unittest.TestCase):
 
         self.assertEqual(result.loc[0, "xray_sector"], "Consumer Discretionary")
 
+    def test_yahoo_financial_services_is_financials(self):
+        positions = pd.DataFrame([{"isin": "IT0000072618", "name": "Intesa Sanpaolo", "macro_class": "Equity",
+                                   "sector": "Financial Services", "current_value": 100.0}])
+        self.assertEqual(add_xray_sector(positions).loc[0, "xray_sector"], "Financials")
+
     def test_splits_fixed_income_by_issuer_type_and_region(self):
         positions = pd.DataFrame([
             {
