@@ -124,7 +124,7 @@ st.markdown("""
     .trades-cols { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:0.8rem 2rem; }
     .trades-label { font-size:0.78rem; font-weight:600; color:#94a3b8; padding-bottom:0.3rem; border-bottom:1px solid rgba(99,102,241,0.18); }
     .trades-row {
-        display:grid; grid-template-columns:1.1rem minmax(0,1fr) auto 4.2rem; column-gap:0.6rem;
+        display:grid; grid-template-columns:1.1rem minmax(0,1fr) auto 4.6rem; column-gap:0.6rem;
         align-items:baseline; padding:0.38rem 0; border-bottom:1px solid rgba(99,102,241,0.07);
         font-variant-numeric:tabular-nums;
     }
@@ -133,7 +133,7 @@ st.markdown("""
     .trades-name { font-size:0.85rem; font-weight:600; color:#e2e8f0; line-height:1.3; }
     .trades-when { font-size:0.7rem; font-weight:400; color:#94a3b8; }
     .trades-gain { font-size:0.92rem; font-weight:700; color:#22c55e; text-align:right; }
-    .trades-pct { font-size:0.78rem; color:#cbd5e1; text-align:right; }
+    .trades-eur { font-size:0.78rem; color:#cbd5e1; text-align:right; }
 
     /* ── KPI Cards ── */
     .kpi-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:0.7rem; margin-bottom:0.8rem; }
@@ -516,15 +516,15 @@ def top_trades_banner_html(closed, still_open, isin_map):
         rows = "".join(
             f'<div class="trades-row"><span class="trades-rank">{rank}</span>'
             f'<div class="trades-name">{html.escape(str(t["name"]))}<div class="trades-when">{when(t)}</div></div>'
-            f'<span class="trades-gain">+{fmt_eur_short(t["result"])}</span>'
-            f'<span class="trades-pct">{fmt_pct(t["result_pct"], 1)}</span></div>'
+            f'<span class="trades-gain">{fmt_pct(t["result_pct"], 1)}</span>'
+            f'<span class="trades-eur">+{fmt_eur_short(t["result"])}</span></div>'
             for rank, (_, t) in enumerate(trades.iterrows(), 1)
         ) or '<div class="trades-row"><span></span><span class="trades-when">Nessun trade in guadagno</span></div>'
         return f'<div><div class="trades-label">{label}</div>{rows}</div>'
 
     return ('<div class="trades-banner"><div class="trades-head">'
             '<span class="trades-title">Top 5 trade del fondo</span>'
-            '<span class="trades-note">Per guadagno in euro, con dividendi e cedole</span></div>'
+            '<span class="trades-note">Guadagno % sul totale investito, con dividendi e cedole</span></div>'
             '<div class="trades-cols">' + column("Chiusi", closed)
             + column("Aperti, vendite parziali incluse", still_open) + '</div></div>')
 

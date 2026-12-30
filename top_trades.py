@@ -62,8 +62,8 @@ def compute_trades(transactions: pd.DataFrame, positions: pd.DataFrame) -> pd.Da
 
 
 def top_trades(transactions: pd.DataFrame, positions: pd.DataFrame, n: int = 5):
-    """I migliori `n` trade chiusi e aperti in guadagno, per risultato in EUR."""
+    """I migliori `n` trade chiusi e aperti in guadagno, per risultato % sul capitale investito."""
     trades = compute_trades(transactions, positions)
-    winners = trades[trades["result"] > 0].sort_values("result", ascending=False)
+    winners = trades[trades["result"] > 0].sort_values("result_pct", ascending=False)
     is_open = winners["open"].astype(bool)
     return winners[~is_open].head(n), winners[is_open].head(n)

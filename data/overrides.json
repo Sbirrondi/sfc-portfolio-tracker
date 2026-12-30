@@ -1,7 +1,7 @@
 {
   "_comment": "Override manuali per info strumenti. Usa ISIN come chiave. Campi: name, sector, industry, country, currency, asset_type, macro_class",
   "IE00BNGJJT35": {
-    "name": "Xtrackers S&P 500 Equal Weight",
+    "name": "Invesco S&P 500 Equal Weight",
     "sector": "US Large Cap",
     "industry": "Large Cap USA",
     "country": "United States",
@@ -10,7 +10,7 @@
     "classification": "S&P Equal Weight"
   },
   "IE00BLNMYC90": {
-    "name": "iShares S&P 500 Equal Weight",
+    "name": "Xtrackers S&P 500 Equal Weight",
     "sector": "US Large Cap",
     "industry": "Large Cap USA",
     "country": "United States",
@@ -37,7 +37,7 @@
     "classification": "Nasdaq"
   },
   "IE00B4KBBD01": {
-    "name": "iShares MSCI NA Utilities",
+    "name": "iShares S&P 500 Utilities",
     "sector": "Utilities",
     "industry": "Utilities",
     "country": "United States",
@@ -46,7 +46,7 @@
     "classification": "Utilities US"
   },
   "LU0489337690": {
-    "name": "Amundi FTSE EPRA Real Estate",
+    "name": "Xtrackers FTSE Developed Europe Real Estate",
     "sector": "Real Estate",
     "industry": "Real Estate",
     "country": "Europe",
@@ -82,7 +82,7 @@
     "classification": "Healthcare Biotech Cina"
   },
   "IE00B4YBJ215": {
-    "name": "iShares Core S&P 500",
+    "name": "SPDR S&P 400 US Mid Cap",
     "sector": "US Large Cap",
     "industry": "Large Cap USA",
     "country": "United States",
@@ -91,7 +91,7 @@
     "classification": "SPY4"
   },
   "IE00BJ38QD84": {
-    "name": "iShares MSCI USA Small Cap",
+    "name": "SPDR Russell 2000 US Small Cap",
     "sector": "US Small Cap",
     "industry": "Small Cap USA",
     "country": "United States",
@@ -100,7 +100,7 @@
     "classification": "Russell2000"
   },
   "IE000NFR7C63": {
-    "name": "Amundi MSCI China Tech",
+    "name": "iShares MSCI China Tech",
     "sector": "Technology",
     "industry": "Software & IT",
     "country": "China",
@@ -118,7 +118,7 @@
     "classification": "Europe Stoxx600"
   },
   "IE00BQQP9F84": {
-    "name": "iShares Gold Producers",
+    "name": "VanEck Gold Miners",
     "sector": "Gold Miners",
     "industry": "Gold Mining",
     "country": "Global",
@@ -136,7 +136,7 @@
     "classification": "Emerging Markets"
   },
   "IE000P16KP52": {
-    "name": "iShares Digital Security",
+    "name": "First Trust Nasdaq Cybersecurity",
     "sector": "Technology",
     "industry": "Software & IT",
     "country": "Global",
@@ -318,7 +318,7 @@
     "classification": "Bitcoin"
   },
   "GB00BLD4ZM24": {
-    "name": "WisdomTree Ethereum ETP",
+    "name": "CoinShares Physical Ethereum",
     "sector": "Crypto",
     "industry": "Ethereum",
     "country": "Global",
@@ -327,7 +327,7 @@
     "classification": "Ethereum"
   },
   "IE00B579F325": {
-    "name": "iShares Physical Gold",
+    "name": "Invesco Physical Gold",
     "sector": "Commodities",
     "industry": "Oro & Argento",
     "country": "Global",

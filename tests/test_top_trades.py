@@ -59,6 +59,13 @@ class TopTradesTests(unittest.TestCase):
         self.assertEqual(closed["name"].tolist(), ["C1", "C5", "C3", "C0", "C4"])
         self.assertEqual(still_open["name"].tolist(), ["P"])
 
+    def test_ranking_is_by_percentage_not_by_euros(self):
+        closed, _ = top_trades(pd.DataFrame([
+            row("2024-01-01", "BUY", "BIG", 100, 10, name="Grande"), row("2024-02-01", "SELL", "BIG", 100, 12, name="Grande"),
+            row("2024-01-01", "BUY", "SML", 1, 10, name="Piccolo"), row("2024-02-01", "SELL", "SML", 1, 18, name="Piccolo"),
+        ]), positions())
+        self.assertEqual(closed["name"].tolist(), ["Piccolo", "Grande"])
+
     def test_no_transactions(self):
         closed, still_open = top_trades(pd.DataFrame(), positions())
         self.assertTrue(closed.empty and still_open.empty)
